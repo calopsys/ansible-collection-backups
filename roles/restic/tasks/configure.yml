@@ -1,0 +1,28 @@
+---
+- name: "Deploy restic files configuration."
+  ansible.builtin.template:
+    src: "files.j2"
+    dest: "{{ calopsys_restic_config_dir }}/files"
+    owner: "{{ calopsys_restic_user }}"
+    group: root
+    mode: "0400"
+
+- name: "Deploy restic env configuration."
+  ansible.builtin.template:
+    src: "env.j2"
+    dest: "{{ calopsys_restic_config_dir }}/env"
+    owner: "{{ calopsys_restic_user }}"
+    group: root
+    mode: "0400"
+
+- name: "Ensure restic repository is initialized."
+  ansible.builtin.shell: |
+    set -a
+    source {{ calopsys_restic_config_dir }}/env
+    {{ calopsys_restic_binary_path }} snapshots || {{ calopsys_restic_binary_path }} init
+  args:
+    executable: /bin/bash
+  become: true
+  become_user: "{{ calopsys_restic_user }}"
+  register: restic_init
+  changed_when: "'created restic repository' in restic_init.stdout"

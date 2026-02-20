@@ -1,0 +1,29 @@
+---
+- name: "Ensure restic is already installed."
+  ansible.builtin.stat:
+    path: "{{ calopsys_restic_binary_path }}"
+  register: restic_binary
+
+- name: "Import install.yml."
+  ansible.builtin.import_tasks: "install.yml"
+  when: not restic_binary.stat.exists or calopsys_restic_force_install
+  tags: ["calopsys_restic_install"]
+
+- name: "Import user.yml."
+  ansible.builtin.import_tasks: "user.yml"
+  tags: ["calopsys_restic_user"]
+
+- name: "Import configure.yml."
+  ansible.builtin.import_tasks: "configure.yml"
+  tags: ["calopsys_restic_configure"]
+
+- name: "Import services.yml."
+  ansible.builtin.import_tasks: "services.yml"
+  tags: ["calopsys_restic_services"]
+
+- name: "Import alert.yml."
+  when: >
+    calopsys_restic_alert_enabled
+    and (calopsys_restic_alert_mattermost_webhook is defined and calopsys_restic_alert_mattermost_webhook | length > 0)
+  ansible.builtin.import_tasks: "alert.yml"
+  tags: ["calopsys_restic_alert"]

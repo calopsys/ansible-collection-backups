@@ -1,0 +1,26 @@
+---
+- name: "Ensure restic group."
+  when: calopsys_restic_manage_user
+  ansible.builtin.group:
+    name: "{{ calopsys_restic_group }}"
+
+- name: "Ensure restic user."
+  when: calopsys_restic_manage_user
+  ansible.builtin.user:
+    name: "{{ calopsys_restic_user }}"
+    group: "{{ calopsys_restic_group }}"
+    shell: "/usr/sbin/nologin"
+    home: "{{ calopsys_restic_home }}"
+    create_home: true
+    system: true
+
+- name: "Ensure restic configuration and cache directories."
+  ansible.builtin.file:
+    name: "{{ item }}"
+    owner: "{{ calopsys_restic_user }}"
+    group: "{{ calopsys_restic_group }}"
+    mode: "0750"
+    state: directory
+  loop:
+    - "{{ calopsys_restic_config_dir }}"
+    - "{{ calopsys_restic_cache_dir }}"

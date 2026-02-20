@@ -1,0 +1,11 @@
+---
+- name: "Prepare."
+  hosts: instance
+  become: true
+  tasks:
+    - name: "Install dependencies."
+      ansible.builtin.apt:
+        name:
+          - gnupg
+          - wget
+        update_cache: true

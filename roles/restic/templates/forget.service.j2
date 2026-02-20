@@ -1,0 +1,11 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Restic forget
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{ calopsys_restic_user }}
+ExecStart={{ calopsys_restic_binary_path }} forget --verbose --prune --keep-daily {{ calopsys_restic_forget_keep_daily }} --keep-weekly {{ calopsys_restic_forget_keep_weekly }} --keep-monthly {{ calopsys_restic_forget_keep_monthly }} --keep-yearly {{ calopsys_restic_forget_keep_yearly }}
+EnvironmentFile={{ calopsys_restic_config_dir }}/env

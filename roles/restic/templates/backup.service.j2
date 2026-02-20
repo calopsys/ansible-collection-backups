@@ -1,0 +1,16 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Restic backup
+After=network-online.target
+Wants=network-online.target
+{{ 'OnFailure=restic-alert.service' if calopsys_restic_alert_enabled else '' }}
+
+[Service]
+Type=oneshot
+User={{ calopsys_restic_user }}
+{% if calopsys_restic_backup_precmd is defined %}
+ExecStartPre={{ calopsys_restic_backup_precmd }}
+{% endif -%}
+ExecStart={{ calopsys_restic_binary_path }} backup --files-from {{ calopsys_restic_config_dir }}/files --cache-dir {{ calopsys_restic_cache_dir }}
+EnvironmentFile={{ calopsys_restic_config_dir }}/env
+{{ 'AmbientCapabilities=CAP_DAC_READ_SEARCH' if calopsys_restic_setcap_read_search else '' }}
