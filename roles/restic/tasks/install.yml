@@ -5,7 +5,7 @@
     suffix: restic-download
   register: tempdir_restic_download
 
-- name: "Download restic v{{ calopsys_restic_version }} archive, hash and signature."
+- name: "Download restic v{{ calopsys_restic_version }} archive, hash and signature."  # noqa: name[template]
   ansible.builtin.get_url:
     url: "https://github.com/restic/restic/releases/download/v{{ calopsys_restic_version }}/{{ item }}"
     dest: "{{ tempdir_restic_download.path }}"
