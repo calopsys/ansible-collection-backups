@@ -11,7 +11,7 @@ documentation: https://github.com/calopsys/ansible-collection-backups
 homepage: https://www.calopsys.fr
 tags: ['linux']
 
-version: 1.0.0
+version: 1.0.1
 description: Installs, manages and configure backups on a Debian system.
 dependencies: {}
 build_ignore:

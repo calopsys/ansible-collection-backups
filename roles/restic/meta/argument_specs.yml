@@ -37,7 +37,7 @@ argument_specs:
       calopsys_restic_version:
         type: "str"
         description: "Version of restic to install."
-        default: "0.18.0"
+        default: "0.19.1"
       calopsys_restic_config_dir:
         type: "str"
         description: "Path to the configuration directory of restic."

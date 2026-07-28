@@ -5,41 +5,44 @@
     suffix: restic-download
   register: tempdir_restic_download
 
-- name: "Download restic v{{ calopsys_restic_version }} archive, hash and signature."  # noqa: name[template]
-  ansible.builtin.get_url:
-    url: "https://github.com/restic/restic/releases/download/v{{ calopsys_restic_version }}/{{ item }}"
-    dest: "{{ tempdir_restic_download.path }}"
-    mode: "0600"
-  loop:
-    - restic_{{ calopsys_restic_version }}_linux_amd64.bz2
-    - SHA256SUMS
-    - SHA256SUMS.asc
+- name: "Download, verify and install restic."
+  block:
+    - name: "Download restic v{{ calopsys_restic_version }} archive, hash and signature."  # noqa: name[template]
+      ansible.builtin.get_url:
+        url: "https://github.com/restic/restic/releases/download/v{{ calopsys_restic_version }}/{{ item }}"
+        dest: "{{ tempdir_restic_download.path }}"
+        mode: "0600"
+      loop:
+        - restic_{{ calopsys_restic_version }}_linux_amd64.bz2
+        - SHA256SUMS
+        - SHA256SUMS.asc
 
-- name: "Ensure bzip2 package is installed."
-  ansible.builtin.package:
-    name: "bzip2"
+    - name: "Ensure bzip2 package is installed."
+      ansible.builtin.package:
+        name: "bzip2"
 
-- name: "Import restic PGP key, verify SHA256SUMS.asc signature and verify archive integrity."
-  changed_when: true
-  ansible.builtin.shell: |
-    set -euo pipefail
-    wget -qO- https://restic.net/gpg-key-alex.asc | gpg --import
-    cd {{ tempdir_restic_download.path }}
-    gpg --verify SHA256SUMS.asc SHA256SUMS
-    grep _linux_amd64.bz2 SHA256SUMS | sha256sum -c
-    bzip2 -d restic_{{ calopsys_restic_version }}_linux_amd64.bz2
-    mv restic_{{ calopsys_restic_version }}_linux_amd64 {{ calopsys_restic_binary_path }}
-  args:
-    executable: /bin/bash
+    - name: "Import restic PGP key, verify SHA256SUMS.asc signature and verify archive integrity."
+      changed_when: true
+      ansible.builtin.shell: |
+        set -euo pipefail
+        wget -qO- https://restic.net/gpg-key-alex.asc | gpg --import
+        cd {{ tempdir_restic_download.path }}
+        gpg --verify SHA256SUMS.asc SHA256SUMS
+        grep _linux_amd64.bz2 SHA256SUMS | sha256sum -c
+        bzip2 -d restic_{{ calopsys_restic_version }}_linux_amd64.bz2
+        mv restic_{{ calopsys_restic_version }}_linux_amd64 {{ calopsys_restic_binary_path }}
+      args:
+        executable: /bin/bash
 
-- name: "Ensure restic binary permissions."
-  ansible.builtin.file:
-    name: "{{ calopsys_restic_binary_path }}"
-    owner: root
-    group: root
-    mode: "0755"
+    - name: "Ensure restic binary permissions."
+      ansible.builtin.file:
+        name: "{{ calopsys_restic_binary_path }}"
+        owner: root
+        group: root
+        mode: "0755"
 
-- name: "Remove remote tempdir for restic downloads."
-  ansible.builtin.file:
-    path: "{{ tempdir_restic_download.path }}"
-    state: absent
+  always:
+    - name: "Remove remote tempdir for restic downloads."
+      ansible.builtin.file:
+        path: "{{ tempdir_restic_download.path }}"
+        state: absent

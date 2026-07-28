@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.backups.restic
-Version: 1.0.0
+Version: 1.0.1
 
 This role installs, manages and configures restic on Debian systems.
 
@@ -26,7 +26,7 @@ Install and configure a restic instance on Debian systems.
 | calopsys_restic_files | A list containing the files to backup on the system. | list of 'str' | yes |  |
 | calopsys_restic_binary_path | Path to the restic binary. | str | no | /usr/local/bin/restic |
 | calopsys_restic_force_install | Force the installation of restic even if the binary already exists. | bool | no | False |
-| calopsys_restic_version | Version of restic to install. | str | no | 0.18.0 |
+| calopsys_restic_version | Version of restic to install. | str | no | 0.19.1 |
 | calopsys_restic_config_dir | Path to the configuration directory of restic. | str | no | /etc/restic |
 | calopsys_restic_cache_dir | Path to the cache directory of restic. | str | no | /var/cache/restic |
 | calopsys_restic_backup_precmd | Command to add to the ExecStartPre field of the restic-backup systemd unit. | str | no |  |
