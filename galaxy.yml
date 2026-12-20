@@ -12,7 +12,7 @@ homepage: https://www.calopsys.fr
 tags: ['linux']
 
 version: 1.0.1
-description: Installs, manages and configure backups on a Debian system.
+description: Installs, manages and configures backups on Debian systems.
 dependencies: {}
 build_ignore:
   - .gitignore
@@ -20,7 +20,7 @@ build_ignore:
   - .github
   - build
   - changelogs/fragments
-  - tests
+  - extensions
   - Makefile
   - AGENTS.md
   - CONTRIBUTING.md

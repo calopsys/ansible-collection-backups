@@ -3,3 +3,11 @@ ancestor: null
 releases:
   1.0.0:
     release_date: '2026-02-20'
+  1.0.1:
+    changes:
+      bugfixes:
+        - restic - fixed the upgrade workflow. The role now reinstalls restic when the installed version differs from the configured version or when the binary does not run.
+        - restic - removed the temporary download directory even when the installation fails.
+      minor_changes:
+        - restic - bumped the default restic version to 0.19.1.
+    release_date: '2026-07-28'

@@ -10,7 +10,7 @@ An Ansible collection for backup management.
 
 ## Requirements
 
-- Ansible Core >= 2.18.0
+- Ansible Core >= 2.20.0
 - Target: Debian-based systems
 
 ## Installation
@@ -21,7 +21,7 @@ Create a `galaxy_requirements.yml` file:
 collections:
   - name: git@github.com:calopsys/ansible-collection-backups.git
     type: git
-    version: "1.0.0"
+    version: "1.0.1"
 ```
 
 Then run:

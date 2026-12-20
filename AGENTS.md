@@ -4,9 +4,11 @@ This document provides guidance for AI coding agents working in this Ansible col
 
 ## Project Overview
 
-This is an Ansible collection skeleton for the `calopsys` namespace. Collections are installed at:
+This is the `calopsys.backups` Ansible collection. It installs, manages and configures backups on Debian systems.
+
+Collections are installed at:
 ```
-~/git/ansible_collections/{{ namespace }}/{{ collection_name }}
+~/git/ansible_collections/calopsys/backups
 ```
 
 ## Build/Lint/Test Commands
@@ -69,7 +71,7 @@ make changelog.release       # Generate changelog for release
 
 ### Cleanup
 ```bash
-make clean                   # Remove build/, and .ansible/ directories
+make clean                   # Remove build/ and .ansible/ directories
 ```
 
 ## Project Structure
@@ -78,7 +80,7 @@ make clean                   # Remove build/, and .ansible/ directories
 .
 ├── .ansible-lint           # ansible-lint configuration
 ├── Makefile               # Build and test commands
-├── galaxy.yml.j2          # Collection metadata template
+├── galaxy.yml             # Collection metadata
 ├── changelogs/
 │   ├── config.yaml        # antsibull-changelog configuration
 │   └── fragments/         # Changelog fragments
@@ -93,12 +95,6 @@ make clean                   # Remove build/, and .ansible/ directories
 ├── meta/
 │   ├── runtime.yml        # Ansible version requirements
 │   └── execution-environment.yml  # ansible-builder config
-├── playbooks/             # Collection playbooks
-├── plugins/               # Custom plugins (modules, filters, etc.)
-│   ├── modules/           # Ansible modules
-│   ├── filter/            # Jinja2 filter plugins
-│   ├── lookup/            # Lookup plugins
-│   └── module_utils/      # Shared module utilities
 └── roles/
     └── <rolename>/        # Role directories
         ├── defaults/main.yml
@@ -106,6 +102,7 @@ make clean                   # Remove build/, and .ansible/ directories
         ├── meta/
         │   ├── main.yml
         │   └── argument_specs.yml
+        ├── README.md
         ├── tasks/
         └── templates/
 ```
@@ -139,19 +136,19 @@ make clean                   # Remove build/, and .ansible/ directories
 
 ### Tags
 
-Use consistent tag naming: `{{ namespace }}_{{ collection_name }}_<action>`
+Use consistent tag naming: `calopsys_<role>_<action>`
 
 Example:
 ```yaml
-tags: ["calopsys_myapp_install"]
-tags: ["calopsys_myapp_configure"]
+tags: ["calopsys_restic_install"]
+tags: ["calopsys_restic_configure"]
 ```
 
 ### Variable Naming
 
 - Use `snake_case` for variable names
-- Prefix variables with `{{ namespace }}_{{ collection_name }}_` (e.g., `calopsys_myapp_user`)
-- Example: `calopsys_myapp_config_dir`, `calopsys_myapp_env_dir`
+- Prefix variables with `calopsys_<role>_` (e.g., `calopsys_restic_user`)
+- Example: `calopsys_restic_config_dir`, `calopsys_restic_cache_dir`
 
 ### Conditionals
 
@@ -159,7 +156,7 @@ tags: ["calopsys_myapp_configure"]
 - name: "Task with condition."
   ansible.builtin.debug:
     msg: "Conditional task"
-  when: "calopsys_myapp_enable_feature | bool"
+  when: "calopsys_restic_alert_enabled | bool"
 ```
 
 ### Error Handling
@@ -170,7 +167,7 @@ tags: ["calopsys_myapp_configure"]
     ansible.builtin.command: "some-command"
     register: result
     changed_when: "'changed' in result.stdout"
-    failed_when: result.rc != 0 and 'expected_error' not in result.stderr"
+    failed_when: "result.rc != 0 and 'expected_error' not in result.stderr"
   ```
 
 - Use `ignore_errors: true` sparingly and document why
@@ -187,9 +184,9 @@ tags: ["calopsys_myapp_configure"]
 ### Linting Rules
 
 The following ansible-lint rules are skipped (see `.ansible-lint`):
-- `galaxy[no-changelog]` - No changelog required
 - `var-naming[no-role-prefix]` - Variables don't need role prefix
 - `name[casing]` - Task name casing is flexible
+- `name[template]` - Templates in task names are allowed
 - `yaml[line-length]` - Line length limit not enforced
 
 ## Dependencies
@@ -203,7 +200,7 @@ pipx install molecule
 pipx inject molecule molecule-plugins[podman]
 ```
 
-Ansible Core 2.18.0+ is required.
+Ansible Core 2.20.0+ is required.
 
 ## Best Practices
 
