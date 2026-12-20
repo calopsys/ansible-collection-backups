@@ -6,8 +6,18 @@ releases:
   1.0.1:
     changes:
       bugfixes:
-        - restic - fixed the upgrade workflow. The role now reinstalls restic when the installed version differs from the configured version or when the binary does not run.
-        - restic - removed the temporary download directory even when the installation fails.
+        - restic - fixed the upgrade workflow. The role now reinstalls restic when
+          the installed version differs from the configured version or when the binary
+          does not run.
+        - restic - removed the temporary download directory even when the installation
+          fails.
       minor_changes:
         - restic - bumped the default restic version to 0.19.1.
     release_date: '2026-07-28'
+  1.0.3:
+    changes:
+      breaking_changes:
+        - collection - raised the minimum ansible-core version to 2.20.0.
+    fragments:
+      - align_skeleton.yml
+    release_date: '2026-12-21'

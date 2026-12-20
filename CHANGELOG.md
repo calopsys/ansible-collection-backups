@@ -2,10 +2,20 @@
 
 **Topics**
 
+- <a href="#v1-0-3">v1\.0\.3</a>
+    - <a href="#breaking-changes">Breaking Changes</a>
 - <a href="#v1-0-1">v1\.0\.1</a>
     - <a href="#minor-changes">Minor Changes</a>
     - <a href="#bugfixes">Bugfixes</a>
 - <a href="#v1-0-0">v1\.0\.0</a>
+
+<a id="v1-0-3"></a>
+## v1\.0\.3
+
+<a id="breaking-changes"></a>
+### Breaking Changes
+
+* collection \- raised the minimum ansible\-core version to 2\.20\.0\.
 
 <a id="v1-0-1"></a>
 ## v1\.0\.1

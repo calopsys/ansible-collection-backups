@@ -21,7 +21,7 @@ Create a `galaxy_requirements.yml` file:
 collections:
   - name: git@github.com:calopsys/ansible-collection-backups.git
     type: git
-    version: "1.0.1"
+    version: "1.0.3"
 ```
 
 Then run:
