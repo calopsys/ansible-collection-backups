@@ -2,12 +2,22 @@
 
 **Topics**
 
+- <a href="#v1-0-4">v1\.0\.4</a>
+    - <a href="#release-summary">Release Summary</a>
 - <a href="#v1-0-3">v1\.0\.3</a>
     - <a href="#breaking-changes">Breaking Changes</a>
 - <a href="#v1-0-1">v1\.0\.1</a>
     - <a href="#minor-changes">Minor Changes</a>
     - <a href="#bugfixes">Bugfixes</a>
 - <a href="#v1-0-0">v1\.0\.0</a>
+
+<a id="v1-0-4"></a>
+## v1\.0\.4
+
+<a id="release-summary"></a>
+### Release Summary
+
+Maintenance release\. The roles did not change\. The CI gets the Ansible collections from pinned git commits instead of Ansible Galaxy\.
 
 <a id="v1-0-3"></a>
 ## v1\.0\.3

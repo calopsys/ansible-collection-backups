@@ -1,6 +1,6 @@
 <!-- BEGIN_ANSIBLE_DOCS -->
 # Ansible Role: calopsys.backups.restic
-Version: 1.0.3
+Version: 1.0.4
 This role installs, manages and configures restic on Debian systems.
 
 Tags: backup, restic, s3, systemd
