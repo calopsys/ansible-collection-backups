@@ -199,7 +199,7 @@ pipx install antsibull-changelog
 pipx install aar-doc
 pipx install molecule
 pipx inject molecule molecule-plugins[podman]
-ansible-galaxy collection install git+https://github.com/containers/ansible-podman-collections.git,1.21.2
+ansible-galaxy collection install git+https://github.com/containers/ansible-podman-collections.git,ce4ffb26664ff016927abe6e1afa2f7aa1957d2d  # 1.21.2
 ```
 
 Ansible Core 2.20.0+ is required.

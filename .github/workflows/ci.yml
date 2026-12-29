@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: "0 6 * * *"
 
+permissions:
+  contents: read
+
 concurrency:
   group: >-
     ${{ github.workflow }}-${{
@@ -22,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -61,6 +66,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -74,7 +81,7 @@ jobs:
 
       # The podman driver installs containers.podman from Ansible Galaxy when it is absent
       - name: Install containers.podman
-        run: ansible-galaxy collection install git+https://github.com/containers/ansible-podman-collections.git,1.21.2
+        run: ansible-galaxy collection install git+https://github.com/containers/ansible-podman-collections.git,ce4ffb26664ff016927abe6e1afa2f7aa1957d2d  # 1.21.2
 
       - name: Install collection
         run: |
